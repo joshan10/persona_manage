@@ -4,7 +4,7 @@
 -- ============================================================
 
 -- Cuentas de acceso (authentication)
--- Cuenta de prueba verificada. Contrasena: Secreto123
+-- Cuenta de prueba verificada (contrasena entregada por medio privado).
 -- Hash con formato: scrypt$<salt_hex>$<hash_hex>
 INSERT INTO authentication.cuenta (correo, nombre, password_hash, verificada)
 VALUES (
