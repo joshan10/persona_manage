@@ -12,8 +12,8 @@
 | --- | --- | --- |
 | 1. Cimientos: repo, SQL, esqueletos y despliegue mínimo | ✅ Completado | 1 dic 2026 |
 | 2. Autenticación | ✅ Completado | 4 dic 2026 |
-| 3. Gestión de personal | ⏳ En progreso | 4 dic 2026 |
-| 4. Reportes PDF | ⏳ Pendiente | — |
+| 3. Gestión de personal | ✅ Completado | 4 dic 2026 |
+| 4. Reportes PDF | ⏳ En progreso | 4 dic 2026 |
 | 5. Integración y entrega | ⏳ Pendiente | — |
 
 ### Bloque 1 — Completado
@@ -35,6 +35,15 @@
 - **Patrones:** Strategy (`CorreoStrategy`/`GoogleStrategy`), Observer (`EventBus`) y Adapter (`googleProfileAdapter`); además Repository (modelos) y Singleton (logger y pool de conexiones).
 - **Corrección de conexión:** `postgres` v4 es ESM y `require('postgres')` devolvía `{ default }`, por lo que toda consulta fallaba (incluido el `/health`); se usa `require('postgres').default`.
 - **Verificado en producción:** login 200 y perfil 200; 401/403/409/400 según el caso; `GET /api/auth/google` redirige (302) a Google; reenvío de verificación 200 con EmailJS.
+
+### Bloque 3 — Completado
+
+- **Personas (C1):** CRUD en `/api/usuarios` con borrado lógico (`estado = 0`), listados solo de activos y edad calculada en el servidor desde `fecha_nacimiento` (fecha real y no futura, nunca recibida del cliente); `GET /api/usuarios/:id` devuelve la persona con sus teléfonos y perfiles.
+- **Teléfonos (C2):** CRUD en `/api/telefonos` más `GET /api/telefonos/usuario/:usuarioId`; tipos restringidos a Celular, Fijo, Trabajo y Otro; número de 7 a 15 dígitos con `+` opcional.
+- **Redes y perfiles (C3):** CRUD en `/api/redes-sociales` y `/api/perfiles-sociales`; `409` al repetir una red para la misma persona y al borrar una red con perfiles asociados; traducción de `23505` → 409 y `23503` → 400/409.
+- **Patrones:** Repository (un modelo por entidad, SQL parametrizado) y Chain of Responsibility (cadena de validadores por campo que responde `400` con el campo que falla); dominio con campos privados `#` y setters que validan.
+- **Protección y reportes (C4):** todas las rutas de recursos exigen JWT (`401`); endpoint agregado `GET /api/usuarios/informe` con personas activas + teléfonos + perfiles en una sola respuesta.
+- **Verificado en producción:** 39 pruebas de integración (CRUD, 400/401/404/409, informe, borrado lógico) sin fallos.
 
 ---
 
