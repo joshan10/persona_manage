@@ -33,7 +33,7 @@
 
 - **3 microservicios:** autenticación (`srv-autenticacion`, puerto 3001), gestión de personal (`srv-gestion`, puerto 3000) y reportes (`srv-reportes`, puerto 3002). Cada uno en su propia rama, con su `package.json`, sus variables de entorno y su despliegue independiente.
 - **Base de datos:** PostgreSQL en Supabase, con dos esquemas: `authentication` y `personal_management` (fuera de `public`). Supabase se usa **solo como base de datos**.
-- **Autenticación propia:** registro con verificación por correo (EmailJS), login con contraseña hasheada y JWT, y OAuth 2.0 con Google y Facebook.
+- **Autenticación propia:** registro con verificación por correo (EmailJS), login con contraseña hasheada y JWT, y OAuth 2.0 con Google.
 - **Comunicación:** el JWT se emite en autenticación y lo verifican los otros dos servicios con el mismo `JWT_SECRET`. Reportes obtiene los datos de gestión **por HTTPS**, nunca por base de datos.
 - **Patrones de diseño:** mínimo 3 distintos, implementados en el flujo real y justificados en el `README`.
 - **Despliegue:** desde el primer día en Render (o Vercel), una aplicación independiente por rama.
@@ -52,6 +52,8 @@
 | **Total** | **100** |
 
 **Prioridad de trabajo:** B (25) > A (22) > C/D/E/F (12 cada uno) > G (5), con A como base transversal que se monta desde el inicio.
+
+> **Alcance ajustado:** por decisión del proyecto, el ingreso con Facebook queda **fuera de alcance** y se implementa solo Google. El criterio **B4 (Facebook, 7 pts)** no se cubre; el máximo alcanzable en la rúbrica pasa a **93/100**.
 
 ---
 
@@ -113,8 +115,8 @@ Tres ramas desplegadas con esqueletos funcionales, base de datos en Supabase con
 
 ## BLOQUE 2 — Microservicio de autenticación completo
 
-> **El bloque más pesado: 25 puntos.**
-> **Criterios cubiertos:** B1, B2, B3, B4 + patrones E (Strategy, Observer, Adapter).
+> **El bloque más pesado del backend.** Con Facebook fuera de alcance, se cubren B1, B2 y B3 (18 de los 25 puntos del bloque B).
+> **Criterios cubiertos:** B1, B2, B3 + patrones E (Strategy, Observer, Adapter).
 
 ### 2.1 Registro y verificación por correo (B1)
 
@@ -145,27 +147,21 @@ Tres ramas desplegadas con esqueletos funcionales, base de datos en Supabase con
 - El callback redirige a `APP_REDIRECT_URL` con un **código de un solo uso** (vence en máximo 5 min). `POST /api/auth/oauth/token { codigo }` → `200` JWT / `401`. **El JWT nunca viaja en la URL.**
 - `GET /api/auth/oauth/resultado` (configurado como `APP_REDIRECT_URL` en la entrega) muestra el código recibido para probar desde el navegador.
 
-### 2.4 OAuth 2.0 con Facebook (B4)
+### 2.4 Patrones del bloque
 
-- Igual que Google, con scopes `email public_profile`.
-- Control explícito del caso en que Facebook no entrega correo.
-- Mismas reglas de `state`, vinculación de cuentas y código de un solo uso.
-
-### 2.5 Patrones del bloque
-
-- **Strategy:** `CorreoStrategy`, `GoogleStrategy`, `FacebookStrategy` con una misma interfaz `iniciarSesion()`.
-- **Adapter:** normaliza los perfiles de Google y Facebook a un formato común de cuenta.
+- **Strategy:** `CorreoStrategy` y `GoogleStrategy` con una misma interfaz `iniciarSesion()`.
+- **Adapter:** normaliza el perfil de Google a un formato común de cuenta.
 - **Observer:** `cuentaRegistrada` → envío del correo de verificación.
 
-### 2.6 Pruebas y despliegue
+### 2.5 Pruebas y despliegue
 
-- Pruebas locales (túnel HTTPS si Google/Facebook no aceptan `localhost`).
-- Configurar credenciales reales de Google, Facebook y EmailJS.
+- Pruebas locales (túnel HTTPS si Google no acepta `localhost`).
+- Configurar credenciales reales de Google y EmailJS.
 - Verificar el flujo completo en las URL públicas desplegadas.
 
 ### Entregable del bloque
 
-Servicio de autenticación completo y desplegado: registro, verificación, login, perfil, Google y Facebook, con JWT compartible con los otros servicios.
+Servicio de autenticación completo y desplegado: registro, verificación, login, perfil e ingreso con Google, con JWT compartible con los otros servicios.
 
 ---
 
@@ -261,7 +257,7 @@ Servicio de reportes completo y desplegado que entrega un PDF paginado, legible 
 - Tabla: rama → plataforma → dirección pública de cada servicio.
 - Instalación local y pasos de despliegue.
 - Variables de entorno (con `.env.example` en cada rama).
-- Configuración de Google y Facebook (URIs de retorno) y de EmailJS (plantilla y variables).
+- Configuración de Google (URI de retorno) y de EmailJS (plantilla y variables).
 - **Tabla de endpoints** (contrato para React Native).
 - **Tabla de patrones:** patrón, servicio, archivo, problema que resuelve y justificación.
 - Paquete usado para el PDF y su comando de instalación.
@@ -270,14 +266,14 @@ Servicio de reportes completo y desplegado que entrega un PDF paginado, legible 
 
 - Scripts SQL de PostgreSQL en `main/parametrization/`, con datos ficticios.
 - **Colección de Postman** exportada, apuntando a las direcciones desplegadas, con variables (base URLs + token) y casos de éxito **y de error** (400/401/403/404/409/502).
-- **Evidencias en `main/docs/evidencias/`:** despliegue de cada servicio con su rama, registro y correo de verificación recibido, ingreso con Google, ingreso con Facebook, una operación de cada recurso, errores controlados y reporte descargado. Sin secretos visibles.
+- **Evidencias en `main/docs/evidencias/`:** despliegue de cada servicio con su rama, registro y correo de verificación recibido, ingreso con Google, una operación de cada recurso, errores controlados y reporte descargado. Sin secretos visibles.
 - **`docs/reporte_ejemplo.pdf`** generado por el sistema desplegado.
 - `.env.example` sin valores secretos y `.gitignore` que excluya `.env` y `node_modules` en cada rama.
 - Historial de commits progresivo y con mensajes descriptivos.
 
 ### 5.3 Revisión final con la rúbrica
 
-- Checklist de los 25 criterios (A1–G2), uno por uno.
+- Checklist de los criterios (A1–G2), con B4 fuera de alcance.
 - Formato de error uniforme en los tres servicios.
 - CORS, direcciones y `APP_REDIRECT_URL` configurables por variables de entorno.
 - Decisión sobre `APP_REDIRECT_URL` para la revisión: `/api/auth/oauth/resultado` en la entrega y enlace profundo de la app (`miapp://auth`) durante la revisión en clase.
@@ -290,7 +286,7 @@ Servicio de reportes completo y desplegado que entrega un PDF paginado, legible 
 | Día | Trabajo |
 | --- | --- |
 | **Hoy, 30 nov** | Bloque 1 completo (esqueletos + SQL desplegados) y avanzar Bloque 2 (registro/verificación/login). |
-| **1 dic** | Cerrar Bloque 2 (Google + Facebook + EmailJS en producción). |
+| **1 dic** | Cerrar Bloque 2 (Google + EmailJS en producción). |
 | **2 dic** | Bloque 3 completo. |
 | **3 dic** | Bloque 4 y comenzar Bloque 5. |
 | **4 dic (≤ 11:59 p.m.)** | Bloque 5 cerrado: README, Postman, evidencias y revisión de rúbrica. |
@@ -302,6 +298,6 @@ Servicio de reportes completo y desplegado que entrega un PDF paginado, legible 
 Al iniciar cada bloque se detallará la división exacta de tareas:
 
 - **Lo que hace el agente:** código, scripts SQL, configuración del proyecto, documentación y verificación.
-- **Lo que hace el aprendiz:** creación y configuración de cuentas externas (Supabase, Google Cloud, Meta for Developers, EmailJS), credenciales y verificaciones manuales que dependen de sus propias cuentas.
+- **Lo que hace el aprendiz:** creación y configuración de cuentas externas (Supabase, Google Cloud, EmailJS), credenciales y verificaciones manuales que dependen de sus propias cuentas.
 
 Ninguna cuenta ni credencial se solicitará hasta el momento de ejecutar el bloque correspondiente.
