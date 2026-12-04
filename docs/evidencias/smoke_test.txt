@@ -1,0 +1,37 @@
+# Smoke test del sistema desplegado
+Fecha: 2026-12-04T15:03:23-05:00
+
+## Salud
+https://srv-autenticacion-7g67.onrender.com/health -> 200
+https://srv-gestion-bchk.onrender.com/health -> 200
+https://srv-reportes-cpzz.onrender.com/health -> 200
+
+## Proteccion sin token
+https://srv-gestion-bchk.onrender.com/api/usuarios -> 401
+https://srv-gestion-bchk.onrender.com/api/usuarios/informe -> 401
+https://srv-reportes-cpzz.onrender.com/api/reportes/personas -> 401
+
+## Login
+POST /api/auth/login -> 200 (token recibido; no se imprime por seguridad)
+
+## Informe agregado
+total = 4
+personas = Ana Maria Torres, Carlos Andres Perez, Lucia Fernandez, Jorge Ramirez
+
+## Reporte PDF
+HTTP 200
+content-type: application/pdf
+content-length: 2917
+content-disposition: attachment; filename="reporte_personas_2026-12-04.pdf"
+magic = %PDF-
+bytes = 2917
+
+## Paginacion y tildes en el PDF
+                                 Sistema de Gestión de Personal · SENA
+Fecha de nacimiento: 14/03/1995 | Edad: 31 años | Ciudad: Bogota
+Teléfonos:
+Fecha de nacimiento: 22/07/1988 | Edad: 38 años | Ciudad: Medellin
+Teléfonos:
+
+## Token invalido
+https://srv-reportes-cpzz.onrender.com/api/reportes/personas -> 401

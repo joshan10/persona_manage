@@ -13,8 +13,8 @@
 | 1. Cimientos: repo, SQL, esqueletos y despliegue mínimo | ✅ Completado | 1 dic 2026 |
 | 2. Autenticación | ✅ Completado | 4 dic 2026 |
 | 3. Gestión de personal | ✅ Completado | 4 dic 2026 |
-| 4. Reportes PDF | ⏳ En progreso | 4 dic 2026 |
-| 5. Integración y entrega | ⏳ Pendiente | — |
+| 4. Reportes PDF | ✅ Completado | 4 dic 2026 |
+| 5. Integración y entrega | ⏳ En progreso | 4 dic 2026 |
 
 ### Bloque 1 — Completado
 
@@ -44,6 +44,14 @@
 - **Patrones:** Repository (un modelo por entidad, SQL parametrizado) y Chain of Responsibility (cadena de validadores por campo que responde `400` con el campo que falla); dominio con campos privados `#` y setters que validan.
 - **Protección y reportes (C4):** todas las rutas de recursos exigen JWT (`401`); endpoint agregado `GET /api/usuarios/informe` con personas activas + teléfonos + perfiles en una sola respuesta.
 - **Verificado en producción:** 39 pruebas de integración (CRUD, 400/401/404/409, informe, borrado lógico) sin fallos.
+
+### Bloque 4 — Completado
+
+- **Datos (D1):** cliente HTTPS propio (`src/clients/ClienteGestionHttp.js`) contra `GESTION_BASE_URL` que reenvía el `Authorization` del usuario; el servicio **no tiene base de datos propia**. **Decorator** (`DecoradorTimeout`, `DecoradorReintentos`) con timeout y reintentos configurables (`GESTION_TIMEOUT_MS=45000`, `GESTION_RETRIES=2`); si gestión falla responde `502`/`503` en JSON, nunca un PDF incompleto.
+- **PDF (D2):** `GET /api/reportes/personas` protegido con JWT. Encabezado con título, fecha y hora de generación, correo de quien lo pidió y total de personas; por cada persona activa: nombre, fecha de nacimiento, edad, ciudad, teléfonos (número, tipo, activo) y perfiles (red y URL); "Sin registros" cuando falta información; paginación "Página X de Y"; tildes y eñes correctas; sin texto cortado ni superpuesto. **Facade** (`ReporteFacade`) coordina consulta, normalización y dibujo; **Factory** (`ReporteFactory`) arma las secciones del reporte.
+- **Descarga y errores (D3):** `Content-Type: application/pdf`, `Content-Disposition: attachment; filename="reporte_personas_AAAA-MM-DD.pdf"` y `Content-Length`; sin token válido → `401`; sin personas → PDF con "No hay personas activas registradas"; el PDF se genera en memoria y se envía, sin guardar archivos.
+- **Paquete (D4):** `pdfkit` (^0.21.0) declarado en `dependencies` e instalado con `npm install`; documentado en el `README`.
+- **Verificado en producción:** login → `200` con PDF de 2916 bytes (`%PDF-1.3`) y encabezados correctos; `401` sin token y con token inválido; 4 personas activas y Sofía (inactiva) excluida; "Página 1 de 1"; etiquetas con tildes. Pruebas locales adicionales: gestión `500` → `503` tras 2 reintentos, `401` → `502` sin reintentar, timeout → `503` y respuesta inválida → `502`.
 
 ---
 
