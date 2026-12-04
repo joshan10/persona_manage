@@ -6,6 +6,29 @@
 
 ---
 
+## Estado de avance
+
+| Bloque | Estado | Fecha |
+| --- | --- | --- |
+| 1. Cimientos: repo, SQL, esqueletos y despliegue mínimo | ✅ Completado | 1 dic 2026 |
+| 2. Autenticación | ⏳ Pendiente | — |
+| 3. Gestión de personal | ⏳ Pendiente | — |
+| 4. Reportes PDF | ⏳ Pendiente | — |
+| 5. Integración y entrega | ⏳ Pendiente | — |
+
+### Bloque 1 — Completado
+
+- **Repositorio:** `git@github.com:joshan10/persona_manage.git` con las ramas `main`, `srv-autenticacion`, `srv-gestion` y `srv-reportes` (cada rama de servicio contiene solo su microservicio).
+- **Base de datos:** proyecto Supabase con los esquemas `authentication` y `personal_management`; scripts SQL ejecutados (9 tablas) y datos ficticios cargados. Nada creado en `public`.
+- **Servicios desplegados en Render:**
+  - Gestión de personal: https://srv-gestion-bchk.onrender.com
+  - Autenticación: https://srv-autenticacion-7g67.onrender.com
+  - Reportes: https://srv-reportes-cpzz.onrender.com
+- **Verificaciones:** `GET /` responde activo en los tres servicios y `GET /health` devuelve `baseDeDatos: ok` en autenticación y gestión.
+- **Endurecimiento:** los servicios exigen `JWT_SECRET`, `DATABASE_URL` (autenticación y gestión) y `GESTION_BASE_URL` (reportes) en producción; fallan al arrancar si faltan.
+
+---
+
 ## Resumen ejecutivo
 
 - **3 microservicios:** autenticación (`srv-autenticacion`, puerto 3001), gestión de personal (`srv-gestion`, puerto 3000) y reportes (`srv-reportes`, puerto 3002). Cada uno en su propia rama, con su `package.json`, sus variables de entorno y su despliegue independiente.
