@@ -53,6 +53,12 @@
 - **Paquete (D4):** `pdfkit` (^0.21.0) declarado en `dependencies` e instalado con `npm install`; documentado en el `README`.
 - **Verificado en producción:** login → `200` con PDF de 2916 bytes (`%PDF-1.3`) y encabezados correctos; `401` sin token y con token inválido; 4 personas activas y Sofía (inactiva) excluida; "Página 1 de 1"; etiquetas con tildes. Pruebas locales adicionales: gestión `500` → `503` tras 2 reintentos, `401` → `502` sin reintentar, timeout → `503` y respuesta inválida → `502`.
 
+### Bloque 5 — En progreso
+
+- **Hecho:** `README.md` general en `main` (arquitectura, URLs, instalación, variables, Google/EmailJS, endpoints, patrones y `pdfkit`); README por servicio en cada rama; colección de Postman con 51 solicitudes (éxito y error) en `postman/`; `docs/reporte_ejemplo.pdf` generado por el servicio desplegado; `docs/evidencias/smoke_test.txt` con la prueba de humo; `docs/CHECKLIST_RUBRICA.md` con la revisión A1–G2 (93/100, B4 fuera de alcance).
+- **Pendiente (manual):** capturas de Render (rama y URL), correo de verificación real recibido, flujo completo con Google, operaciones y errores en Postman, y descarga del reporte. La lista está en `docs/evidencias/README.md` y `docs/CHECKLIST_RUBRICA.md`.
+- **Entrega:** la cuenta de prueba se comparte por medio privado, nunca en el repositorio.
+
 ---
 
 ## Resumen ejecutivo
