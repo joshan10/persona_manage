@@ -29,7 +29,7 @@ Microservicio de **autenticación** del proyecto `persona_manage`: registro con 
 POST /api/auth/registro
 Content-Type: application/json
 
-{ "correo": "usuario@sena.edu.co", "nombre": "Usuario", "password": "Secreto123" }
+{ "correo": "usuario@sena.edu.co", "nombre": "Usuario", "password": "Ejemplo1234" }
 ```
 
 - `201` → `{ cuenta, correoEnviado, aviso? }`; `409` si el correo ya existe; `400` si los datos no son válidos.
@@ -42,7 +42,7 @@ Content-Type: application/json
 POST /api/auth/login
 Content-Type: application/json
 
-{ "correo": "usuario@sena.edu.co", "password": "Secreto123" }
+{ "correo": "usuario@sena.edu.co", "password": "Ejemplo1234" }
 ```
 
 - `200` → `{ token, tipo: "Bearer", cuenta }`.
