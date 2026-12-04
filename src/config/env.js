@@ -22,18 +22,13 @@ const env = Object.freeze({
   pgPrepare: opcional('PG_PREPARE', 'true') !== 'false',
 
   corsOrigin: opcional('CORS_ORIGIN', '*'),
+  publicBaseUrl: opcional('PUBLIC_BASE_URL', 'http://localhost:3001').replace(/\/+$/, ''),
   appRedirectUrl: opcional('APP_REDIRECT_URL', 'http://localhost:3001/api/auth/oauth/resultado'),
 
   google: Object.freeze({
     clientId: opcional('GOOGLE_CLIENT_ID'),
     clientSecret: opcional('GOOGLE_CLIENT_SECRET'),
     callbackUrl: opcional('GOOGLE_CALLBACK_URL', 'http://localhost:3001/api/auth/google/callback'),
-  }),
-
-  facebook: Object.freeze({
-    appId: opcional('FACEBOOK_APP_ID'),
-    appSecret: opcional('FACEBOOK_APP_SECRET'),
-    callbackUrl: opcional('FACEBOOK_CALLBACK_URL', 'http://localhost:3001/api/auth/facebook/callback'),
   }),
 
   emailjs: Object.freeze({

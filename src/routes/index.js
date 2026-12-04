@@ -3,6 +3,7 @@
 const { Router } = require('express');
 const { getDb } = require('../config/db');
 const AppError = require('../utils/AppError');
+const authRoutes = require('./auth.routes');
 
 const router = Router();
 
@@ -23,5 +24,7 @@ router.get('/health', async (req, res, next) => {
     next(AppError.serviceUnavailable('Base de datos no disponible'));
   }
 });
+
+router.use('/api/auth', authRoutes);
 
 module.exports = router;

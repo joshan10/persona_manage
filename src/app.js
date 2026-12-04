@@ -6,6 +6,7 @@ const env = require('./config/env');
 const rutas = require('./routes');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
+require('./events/registrarListeners');
 
 const app = express();
 
