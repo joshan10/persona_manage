@@ -11,8 +11,8 @@
 | Bloque | Estado | Fecha |
 | --- | --- | --- |
 | 1. Cimientos: repo, SQL, esqueletos y despliegue mínimo | ✅ Completado | 1 dic 2026 |
-| 2. Autenticación | ⏳ Pendiente | — |
-| 3. Gestión de personal | ⏳ Pendiente | — |
+| 2. Autenticación | ✅ Completado | 4 dic 2026 |
+| 3. Gestión de personal | ⏳ En progreso | 4 dic 2026 |
 | 4. Reportes PDF | ⏳ Pendiente | — |
 | 5. Integración y entrega | ⏳ Pendiente | — |
 
@@ -26,6 +26,15 @@
   - Reportes: https://srv-reportes-cpzz.onrender.com
 - **Verificaciones:** `GET /` responde activo en los tres servicios y `GET /health` devuelve `baseDeDatos: ok` en autenticación y gestión.
 - **Endurecimiento:** los servicios exigen `JWT_SECRET`, `DATABASE_URL` (autenticación y gestión) y `GESTION_BASE_URL` (reportes) en producción; fallan al arrancar si faltan.
+
+### Bloque 2 — Completado
+
+- **Registro y verificación:** `POST /api/auth/registro` (201/409) con código de 6 dígitos (15 min, 5 intentos) y enlace (24 h), ambos de un solo uso y guardados como hash; reenvío que anula la verificación anterior; envío del correo con EmailJS desde el backend mediante el evento `cuentaRegistrada` (patrón Observer).
+- **Login y JWT:** contraseña con `crypto.scrypt`; `POST /api/auth/login` responde 200, 401 con mensaje uniforme y 403 si la cuenta no está verificada; JWT HS256 con `sub`/`correo`; `GET /api/auth/perfil` protegido.
+- **OAuth 2.0 con Google:** flujo Authorization Code con `fetch`, `state` guardado en la base de datos, scopes `openid email profile`, vinculación por correo y código de un solo uso (5 min) canjeado por JWT en `POST /api/auth/oauth/token` (el JWT nunca viaja en la URL).
+- **Patrones:** Strategy (`CorreoStrategy`/`GoogleStrategy`), Observer (`EventBus`) y Adapter (`googleProfileAdapter`); además Repository (modelos) y Singleton (logger y pool de conexiones).
+- **Corrección de conexión:** `postgres` v4 es ESM y `require('postgres')` devolvía `{ default }`, por lo que toda consulta fallaba (incluido el `/health`); se usa `require('postgres').default`.
+- **Verificado en producción:** login 200 y perfil 200; 401/403/409/400 según el caso; `GET /api/auth/google` redirige (302) a Google; reenvío de verificación 200 con EmailJS.
 
 ---
 
