@@ -23,4 +23,24 @@ const env = Object.freeze({
   corsOrigin: opcional('CORS_ORIGIN', '*'),
 });
 
+function validar() {
+  if (env.nodeEnv !== 'production') {
+    return;
+  }
+
+  const faltantes = [];
+  if (!env.jwtSecret || env.jwtSecret === 'secreto-de-desarrollo') {
+    faltantes.push('JWT_SECRET (propio y igual en los tres servicios)');
+  }
+  if (!env.databaseUrl) {
+    faltantes.push('DATABASE_URL');
+  }
+
+  if (faltantes.length > 0) {
+    throw new Error(`Faltan variables de entorno en produccion: ${faltantes.join(', ')}`);
+  }
+}
+
+validar();
+
 module.exports = env;
