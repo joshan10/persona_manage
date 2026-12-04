@@ -4,6 +4,10 @@ const { Router } = require('express');
 const { getDb } = require('../config/db');
 const AppError = require('../utils/AppError');
 const logger = require('../utils/logger');
+const usuariosRoutes = require('./usuarios.routes');
+const telefonosRoutes = require('./telefonos.routes');
+const redesRoutes = require('./redes.routes');
+const perfilesRoutes = require('./perfiles.routes');
 
 const router = Router();
 
@@ -28,5 +32,10 @@ router.get('/health', async (req, res, next) => {
     next(AppError.serviceUnavailable('Base de datos no disponible'));
   }
 });
+
+router.use('/api/usuarios', usuariosRoutes);
+router.use('/api/telefonos', telefonosRoutes);
+router.use('/api/redes-sociales', redesRoutes);
+router.use('/api/perfiles-sociales', perfilesRoutes);
 
 module.exports = router;
