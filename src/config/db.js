@@ -17,6 +17,8 @@ function getDb() {
       max: 5,
       idle_timeout: 20,
       connect_timeout: 15,
+      max_pipeline: 1,
+      query_timeout: 20,
       onnotice: () => {},
     });
   }

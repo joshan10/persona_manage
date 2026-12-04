@@ -19,7 +19,7 @@ const env = Object.freeze({
 
   databaseUrl: opcional('DATABASE_URL', ''),
   pgSchema: opcional('PG_SCHEMA', 'authentication'),
-  pgPrepare: opcional('PG_PREPARE', 'true') !== 'false',
+  pgPrepare: opcional('PG_PREPARE', 'false') === 'true',
 
   corsOrigin: opcional('CORS_ORIGIN', '*'),
   publicBaseUrl: opcional('PUBLIC_BASE_URL', 'http://localhost:3001').replace(/\/+$/, ''),
