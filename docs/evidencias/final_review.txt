@@ -1,0 +1,55 @@
+Revisión final: 2026-12-04T20:17:28.439Z
+
+== Salud ==
+PASS  health auth — status=200
+PASS  health gestion — status=200
+PASS  health reportes — status=200
+
+== CORS ==
+PASS  CORS allow-origin — valor=*
+
+== Autenticación ==
+PASS  login credenciales inválidas (401) — status=401
+PASS  login credenciales inválidas formato {error, detalles}
+PASS  login válido — status=200
+PASS  perfil con token — status=200
+PASS  perfil sin datos sensibles
+PASS  perfil sin token (401) — status=401
+PASS  perfil sin token formato {error, detalles}
+PASS  google redirige 302 — status=302
+PASS  oauth token inválido (401) — status=401
+PASS  oauth token inválido formato {error, detalles}
+PASS  oauth token malformado (400) — status=400
+PASS  oauth token malformado formato {error, detalles}
+PASS  registro duplicado (409) — status=409
+PASS  registro duplicado formato {error, detalles}
+PASS  verificación inválida (400) — status=400
+PASS  verificación inválida formato {error, detalles}
+INFO  login cuenta sin verificar — status=200 (cuenta QA puede haber cambiado)
+
+== Gestión ==
+PASS  gestión sin token (401) — status=401
+PASS  gestión sin token formato {error, detalles}
+PASS  listar usuarios — status=200 total=4
+PASS  informe agregado — total=4
+PASS  detalle usuario con relaciones — status=200
+PASS  usuario inexistente (404) — status=404
+PASS  usuario inexistente formato {error, detalles}
+PASS  usuario inválido (400) — status=400
+PASS  usuario inválido formato {error, detalles}
+PASS  listar redes — status=200
+PASS  red social duplicada (409) — status=409
+PASS  red social duplicada formato {error, detalles}
+
+== Reportes ==
+PASS  reporte sin token (401) — status=401
+PASS  reporte sin token formato {error, detalles}
+PASS  reporte token inválido (401) — status=401
+PASS  reporte token inválido formato {error, detalles}
+PASS  reporte PDF 200 — status=200
+PASS  reporte content-type
+PASS  reporte content-disposition
+PASS  reporte magic %PDF
+PASS  reporte tamaño — 2916 bytes
+
+Resumen: 42 verificaciones, 0 fallos.

@@ -55,7 +55,7 @@
 
 ### Bloque 5 — En progreso
 
-- **Hecho:** `README.md` general en `main` (arquitectura, URLs, instalación, variables, Google/EmailJS, endpoints, patrones y `pdfkit`); README por servicio en cada rama; colección de Postman con 51 solicitudes (éxito y error) en `postman/`; `docs/reporte_ejemplo.pdf` generado por el servicio desplegado; `docs/evidencias/smoke_test.txt` con la prueba de humo; `docs/CHECKLIST_RUBRICA.md` con la revisión A1–G2 (93/100, B4 fuera de alcance).
+- **Hecho:** `README.md` general en `main` (arquitectura, URLs, instalación, variables, Google/EmailJS, endpoints, patrones y `pdfkit`); README por servicio en cada rama; colección de Postman con 52 solicitudes (éxito y error) en `postman/`; `docs/reporte_ejemplo.pdf` generado por el servicio desplegado; `docs/evidencias/smoke_test.txt` con la prueba de humo; `docs/CHECKLIST_RUBRICA.md` con la revisión A1–G2 (93/100, B4 fuera de alcance).
 - **Pendiente (manual):** capturas de Render (rama y URL), correo de verificación real recibido, flujo completo con Google, operaciones y errores en Postman, y descarga del reporte. La lista está en `docs/evidencias/README.md` y `docs/CHECKLIST_RUBRICA.md`.
 - **Entrega:** la cuenta de prueba se comparte por medio privado, nunca en el repositorio.
 

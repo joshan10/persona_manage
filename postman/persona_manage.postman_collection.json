@@ -356,13 +356,14 @@
             "url": "{{authUrl}}/api/auth/oauth/token",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"codigo\": \"codigo-invalido\"\n}",
+              "raw": "{\n  \"codigo\": \"0000000000000000000000000000000000000000000000000000000000000000\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "Código con formato válido (64 hex) pero inexistente: el canje responde 401."
           },
           "event": [
             {
@@ -371,6 +372,40 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OAuth token código malformado (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{authUrl}}/api/auth/oauth/token",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"codigo-invalido\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "La validación de formato responde 400 con el campo que falla."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
                 ]
               }
             }
