@@ -18,6 +18,7 @@ const env = Object.freeze({
 
   gestionBaseUrl: opcional('GESTION_BASE_URL', 'http://localhost:3000').replace(/\/+$/, ''),
   gestionTimeoutMs: Number(opcional('GESTION_TIMEOUT_MS', '45000')),
+  gestionReintentos: Number(opcional('GESTION_RETRIES', '2')) || 2,
 
   corsOrigin: opcional('CORS_ORIGIN', '*'),
 });
