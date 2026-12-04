@@ -1,6 +1,7 @@
 'use strict';
 
-const postgres = require('postgres');
+const moduloPostgres = require('postgres');
+const postgres = moduloPostgres.default || moduloPostgres;
 const env = require('./env');
 
 let cliente = null;
