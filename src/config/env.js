@@ -18,7 +18,7 @@ const env = Object.freeze({
 
   databaseUrl: opcional('DATABASE_URL', ''),
   pgSchema: opcional('PG_SCHEMA', 'personal_management'),
-  pgPrepare: opcional('PG_PREPARE', 'true') !== 'false',
+  pgPrepare: opcional('PG_PREPARE', 'false') === 'true',
 
   corsOrigin: opcional('CORS_ORIGIN', '*'),
 });
